@@ -23,6 +23,13 @@ import solanaFoundation from "@/public/images/partners/solana-foundation.png";
 import solanaSpaces from "@/public/images/partners/solana-spaces.png";
 import superscrypt from "@/public/images/partners/superscrypt.png";
 
+function resolveSiteUrl() {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const url = explicit || (vercel ? `https://${vercel}` : "http://localhost:3000");
+  return (/^https?:\/\//.test(url) ? url : `https://${url}`).replace(/\/+$/, "");
+}
+
 export const siteConfig = {
   name: "Superteam Thailand",
   shortName: "Superteam TH",
@@ -30,12 +37,7 @@ export const siteConfig = {
   description:
     "Superteam Thailand is the home for Solana builders, founders and creatives in Thailand. Campaigns, mentorship, university partnerships and founder dinners that grow the local ecosystem.",
   tagline: "Let's build the next generation of the internet together on Solana.",
-  url: (
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000")
-  ).replace(/\/$/, ""),
+  url: resolveSiteUrl(),
   lumaEmbedUrl: "https://luma.com/embed/calendar/cal-NxFMLrqEhuz2jjS/events",
   lumaCalendarUrl: "https://luma.com/SuperteamTH",
   links: {
