@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-th-blue: #045cec;
+  --color-th-red: #ab0202;
+  --color-cta: #f9191d;
+  --color-navy: #081330;
+  --color-navy-deep: #07122f;
+  --color-ink: #e5e5e5;
+  --color-panel: #090b0d;
+  --color-card: #222222;
+  --color-card-border: #383838;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-jersey: var(--font-jersey-10), ui-monospace, monospace;
+  --font-display: var(--font-audiowide), ui-sans-serif, system-ui, sans-serif;
+
+  --container-page: 1440px;
+}
+
+@layer base {
+  html {
+    background-color: #000;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-black font-sans text-white antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-cta);
+    color: #fff;
+  }
+}
+
+@utility bg-page-gradient {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-th-blue) 0%,
+    #000 25%,
+    var(--color-th-red) 48.558%,
+    #000 71.635%
+  );
+}
+
+@utility bg-halftone {
+  background-image: radial-gradient(rgb(0 0 0 / 0.55) 1px, transparent 1.4px);
+  background-size: 4px 4px;
+}
+
+@utility edge-pad-l {
+  padding-left: max(2.25rem, calc((100% - var(--container-page)) / 2 + 2.25rem));
+}
+
+@utility edge-pad-r {
+  padding-right: max(2.25rem, calc((100% - var(--container-page)) / 2 + 2.25rem));
+}
