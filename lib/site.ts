@@ -42,10 +42,10 @@ export const siteConfig = {
   lumaCalendarUrl: "https://luma.com/SuperteamTH",
   links: {
     telegram: "#",
-    x: "#",
+    x: "https://x.com/SuperteamTH",
     instagram: "#",
   },
-  twitterHandle: "",
+  twitterHandle: "@SuperteamTH",
 } as const;
 
 export type NavItem = { label: string; href: string };
@@ -71,7 +71,7 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
     title: "Resources",
     links: [
       { label: "Superteam Global", href: "https://superteam.fun" },
-      { label: "Superteam Talent", href: "#" },
+      { label: "Superteam Talent", href: "https://talent.superteam.fun/" },
       { label: "Superteam Earn", href: "https://earn.superteam.fun" },
       { label: "Solana", href: "https://solana.com" },
       { label: "SuperteamTH Brand Kit", href: "#" },
