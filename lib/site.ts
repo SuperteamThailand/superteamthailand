@@ -39,11 +39,14 @@ export const siteConfig = {
   tagline: "Let's build the next generation of the internet together on Solana.",
   url: resolveSiteUrl(),
   lumaEmbedUrl: "https://luma.com/embed/calendar/cal-NxFMLrqEhuz2jjS/events",
-  lumaCalendarUrl: "https://luma.com/SuperteamTH",
+  lumaCalendarUrl: "https://luma.com/superteamth",
   links: {
-    telegram: "#",
+    community: "https://linktr.ee/Superteam_TH",
+    telegram: "https://tr.ee/Vk6zlM8jls",
     x: "https://x.com/SuperteamTH",
-    instagram: "#",
+    instagram: "https://www.instagram.com/superteam_th",
+    linkedin: "https://linkedin.com/company/SuperteamTH",
+    facebook: "https://www.facebook.com/SuperteamTH/",
   },
   twitterHandle: "@SuperteamTH",
 } as const;
@@ -52,15 +55,18 @@ export type NavItem = { label: string; href: string };
 
 export const navItems: NavItem[] = [
   { label: "About", href: "#about" },
-  { label: "Events", href: "#events" },
-  { label: "Members", href: "#members" },
-  { label: "Partners", href: "#partners" },
+  { label: "Events", href: siteConfig.lumaCalendarUrl },
+  // Hidden for MVP until content is ready
+  // { label: "Members", href: "#members" },
+  // { label: "Partners", href: "#partners" },
 ];
 
 export const socialLinks = [
   { network: "x", label: "X", href: siteConfig.links.x },
   { network: "telegram", label: "Telegram", href: siteConfig.links.telegram },
   { network: "instagram", label: "Instagram", href: siteConfig.links.instagram },
+  { network: "linkedin", label: "LinkedIn", href: siteConfig.links.linkedin },
+  { network: "facebook", label: "Facebook", href: siteConfig.links.facebook },
 ] as const;
 
 export type SocialNetwork = (typeof socialLinks)[number]["network"];
@@ -70,12 +76,8 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
   {
     title: "Resources",
     links: [
-      { label: "Superteam Global", href: "https://superteam.fun" },
       { label: "Superteam Talent", href: "https://talent.superteam.fun/" },
-      { label: "Superteam Earn", href: "https://earn.superteam.fun" },
-      { label: "Solana", href: "https://solana.com" },
-      { label: "SuperteamTH Brand Kit", href: "#" },
-      { label: "Docs", href: "#" },
+      { label: "Superteam Earn", href: "https://superteam.fun/earn/s/superteamth" },
     ],
   },
 ];

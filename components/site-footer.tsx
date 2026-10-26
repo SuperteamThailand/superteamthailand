@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { InstagramIcon, TelegramIcon, XIcon } from "@/components/icons";
+import { FacebookIcon, InstagramIcon, LinkedInIcon, TelegramIcon, XIcon } from "@/components/icons";
 import { SignupForm } from "@/components/signup-form";
 import { TrackLink } from "@/components/track-link";
 import { footerColumns, siteConfig, socialLinks, type SocialNetwork } from "@/lib/site";
@@ -15,6 +15,8 @@ const socialIcons: Record<SocialNetwork, typeof XIcon> = {
   x: XIcon,
   telegram: TelegramIcon,
   instagram: InstagramIcon,
+  linkedin: LinkedInIcon,
+  facebook: FacebookIcon,
 };
 
 export function SiteFooter() {

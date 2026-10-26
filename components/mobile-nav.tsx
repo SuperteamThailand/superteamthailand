@@ -4,8 +4,9 @@ import { useEffect, useId, useState } from "react";
 
 import { TrackLink } from "@/components/track-link";
 import type { NavItem } from "@/lib/site";
+import { isExternal } from "@/lib/utils";
 
-export function MobileNav({ items }: { items: NavItem[] }) {
+export function MobileNav({ items, ctaHref }: { items: NavItem[]; ctaHref: string }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
@@ -59,6 +60,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               <li key={item.href}>
                 <a
                   href={item.href}
+                  {...(isExternal(item.href) && { target: "_blank", rel: "noopener noreferrer" })}
                   onClick={close}
                   className="block py-3 text-3xl font-semibold tracking-tight uppercase text-white"
                 >
@@ -68,7 +70,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
             ))}
           </ul>
           <TrackLink
-            href="#signup"
+            href={ctaHref}
             event="cta_click"
             eventData={{ location: "mobile_menu" }}
             onClick={close}

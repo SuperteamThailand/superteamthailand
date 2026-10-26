@@ -3,6 +3,7 @@ import Image from "next/image";
 import { MobileNav } from "@/components/mobile-nav";
 import { TrackLink } from "@/components/track-link";
 import { navItems, siteConfig } from "@/lib/site";
+import { isExternal } from "@/lib/utils";
 import logo from "@/public/images/logo-superteam.png";
 
 export function SiteHeader() {
@@ -25,6 +26,7 @@ export function SiteHeader() {
               <li key={item.href}>
                 <a
                   href={item.href}
+                  {...(isExternal(item.href) && { target: "_blank", rel: "noopener noreferrer" })}
                   className="text-[15px] leading-6 tracking-[0.53px] uppercase text-white/85 transition-colors hover:text-white focus-visible:text-white"
                 >
                   {item.label}
@@ -35,7 +37,7 @@ export function SiteHeader() {
         </nav>
 
         <TrackLink
-          href="#signup"
+          href={siteConfig.links.community}
           event="cta_click"
           eventData={{ location: "header" }}
           className="hidden items-center gap-[11px] text-[15px] leading-6 tracking-[0.53px] uppercase text-white/85 transition-colors hover:text-white lg:inline-flex"
@@ -47,7 +49,7 @@ export function SiteHeader() {
           Get in touch
         </TrackLink>
 
-        <MobileNav items={navItems} />
+        <MobileNav items={navItems} ctaHref={siteConfig.links.community} />
       </div>
     </header>
   );
