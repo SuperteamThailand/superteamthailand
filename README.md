@@ -20,6 +20,25 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Measurement
+
+**North-star metric:** new people per month who attend their first Superteam Thailand event or submit their first Superteam Earn bounty.
+
+Attendance and bounties happen on Luma and Earn, so the site measures the steps leading there and tags every outbound link for attribution.
+
+### Events (Vercel → Analytics → Events, requires Vercel Pro)
+
+| Event | Properties | Fired by |
+|---|---|---|
+| `cta_click` | `location`: `header`, `hero`, `mobile_menu` | "Get in touch" / "Join the community" buttons (Linktree) |
+| `link_click` | `label` (`Events`, `About`, `Superteam Earn`, `Superteam Talent`), `location`: `header`, `mobile_menu`, `footer`, `events_section` | Nav, footer and Luma links |
+| `social_click` | `network` | Footer social icons |
+| `newsletter_submit` | — | Successful footer signup |
+
+### UTM tags
+
+Outbound links get `utm_source=superteamth_site`, `utm_medium=website` and `utm_content=<location>` (e.g. `hero_cta`, `footer`) via `withUtm()` in `lib/utils.ts`. Filter Luma guests and Earn traffic by `utm_source=superteamth_site` to count people the site brought in. Linktree doesn't forward UTMs to its destinations, so use Linktree's own click stats for that hop.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { TrackLink } from "@/components/track-link";
 import { siteConfig } from "@/lib/site";
+import { withUtm } from "@/lib/utils";
 import heroBg from "@/public/images/hero-bg.webp";
 import headline from "@/public/images/hero-headline.png";
 
@@ -31,7 +32,7 @@ export function Hero() {
 
       <div className="mt-10 flex justify-center px-5 lg:mt-[68px]">
         <TrackLink
-          href={siteConfig.links.community}
+          href={withUtm(siteConfig.links.community, "hero_cta")}
           event="cta_click"
           eventData={{ location: "hero" }}
           className="inline-flex min-h-14 items-center justify-center rounded-[14px] border-4 border-black bg-cta px-7 text-base font-extrabold tracking-[0.04em] uppercase text-white shadow-[0_0_21.2px_0_#fff] transition-[transform,filter] duration-200 hover:scale-[1.03] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white active:scale-[0.98] sm:min-h-[72px] sm:rounded-[18px] sm:border-[6px] sm:px-10 sm:text-lg lg:h-[92px] lg:min-w-[329px] lg:rounded-[22px] lg:border-8 lg:text-[22px]"

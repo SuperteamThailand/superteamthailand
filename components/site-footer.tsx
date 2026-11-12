@@ -4,7 +4,7 @@ import { FacebookIcon, InstagramIcon, LinkedInIcon, TelegramIcon, XIcon } from "
 import { SignupForm } from "@/components/signup-form";
 import { TrackLink } from "@/components/track-link";
 import { footerColumns, siteConfig, socialLinks, type SocialNetwork } from "@/lib/site";
-import { isExternal } from "@/lib/utils";
+import { withUtm } from "@/lib/utils";
 import footerBg from "@/public/images/footer-bg-placeholder.jpg";
 import wordmark from "@/public/images/footer-wordmark.png";
 import logo from "@/public/images/logo-superteam.png";
@@ -76,21 +76,18 @@ export function SiteFooter() {
                   className="mt-4 grid grid-flow-col justify-start gap-x-6 gap-y-1 whitespace-nowrap sm:gap-x-14 lg:gap-x-[70px]"
                   style={{ gridTemplateRows: `repeat(${Math.ceil(column.links.length / 2)}, auto)` }}
                 >
-                  {column.links.map((link) => {
-                    const external = isExternal(link.href);
-                    return (
-                      <li key={link.label}>
-                        <a
-                          href={link.href}
-                          target={external ? "_blank" : undefined}
-                          rel={external ? "noopener noreferrer" : undefined}
-                          className="inline-block py-1.5 text-sm text-white/90 transition-colors hover:text-white"
-                        >
-                          {link.label}
-                        </a>
-                      </li>
-                    );
-                  })}
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <TrackLink
+                        href={withUtm(link.href, "footer")}
+                        event="link_click"
+                        eventData={{ label: link.label, location: "footer" }}
+                        className="inline-block py-1.5 text-sm text-white/90 transition-colors hover:text-white"
+                      >
+                        {link.label}
+                      </TrackLink>
+                    </li>
+                  ))}
                 </ul>
               </div>
             ))}
