@@ -1,3 +1,6 @@
+import { TrackLink } from "@/components/track-link";
+import { withUtm } from "@/lib/utils";
+
 const frameClass = "h-[640px] w-full rounded-2xl border border-white/15 md:h-[800px]";
 
 export function LumaEmbed({ src, calendarUrl }: { src: string; calendarUrl?: string }) {
@@ -37,9 +40,14 @@ export function LumaEmbed({ src, calendarUrl }: { src: string; calendarUrl?: str
       <div className="absolute inset-0 grid place-items-center bg-gradient-to-b from-transparent via-black/40 to-transparent p-6 text-center">
         <p className="rounded-full border border-white/15 bg-black/70 px-5 py-2.5 text-sm font-medium text-ink sm:text-base">
           {calendarUrl ? (
-            <a href={calendarUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+            <TrackLink
+              href={withUtm(calendarUrl, "events_section")}
+              event="link_click"
+              eventData={{ label: "Events", location: "events_section" }}
+              className="underline-offset-4 hover:underline"
+            >
               See upcoming events on Luma
-            </a>
+            </TrackLink>
           ) : (
             "Event calendar coming soon"
           )}

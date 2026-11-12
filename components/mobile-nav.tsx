@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 
 import { TrackLink } from "@/components/track-link";
 import type { NavItem } from "@/lib/site";
-import { isExternal } from "@/lib/utils";
+import { withUtm } from "@/lib/utils";
 
 export function MobileNav({ items, ctaHref }: { items: NavItem[]; ctaHref: string }) {
   const [open, setOpen] = useState(false);
@@ -58,19 +58,20 @@ export function MobileNav({ items, ctaHref }: { items: NavItem[]; ctaHref: strin
           <ul className="flex flex-col gap-1">
             {items.map((item) => (
               <li key={item.href}>
-                <a
-                  href={item.href}
-                  {...(isExternal(item.href) && { target: "_blank", rel: "noopener noreferrer" })}
+                <TrackLink
+                  href={withUtm(item.href, "mobile_nav")}
+                  event="link_click"
+                  eventData={{ label: item.label, location: "mobile_menu" }}
                   onClick={close}
                   className="block py-3 text-3xl font-semibold tracking-tight uppercase text-white"
                 >
                   {item.label}
-                </a>
+                </TrackLink>
               </li>
             ))}
           </ul>
           <TrackLink
-            href={ctaHref}
+            href={withUtm(ctaHref, "mobile_cta")}
             event="cta_click"
             eventData={{ location: "mobile_menu" }}
             onClick={close}

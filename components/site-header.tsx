@@ -3,7 +3,7 @@ import Image from "next/image";
 import { MobileNav } from "@/components/mobile-nav";
 import { TrackLink } from "@/components/track-link";
 import { navItems, siteConfig } from "@/lib/site";
-import { isExternal } from "@/lib/utils";
+import { withUtm } from "@/lib/utils";
 import logo from "@/public/images/logo-superteam.png";
 
 export function SiteHeader() {
@@ -24,20 +24,21 @@ export function SiteHeader() {
           <ul className="flex items-center gap-[34px]">
             {navItems.map((item) => (
               <li key={item.href}>
-                <a
-                  href={item.href}
-                  {...(isExternal(item.href) && { target: "_blank", rel: "noopener noreferrer" })}
+                <TrackLink
+                  href={withUtm(item.href, "header_nav")}
+                  event="link_click"
+                  eventData={{ label: item.label, location: "header" }}
                   className="text-[15px] leading-6 tracking-[0.53px] uppercase text-white/85 transition-colors hover:text-white focus-visible:text-white"
                 >
                   {item.label}
-                </a>
+                </TrackLink>
               </li>
             ))}
           </ul>
         </nav>
 
         <TrackLink
-          href={siteConfig.links.community}
+          href={withUtm(siteConfig.links.community, "header_cta")}
           event="cta_click"
           eventData={{ location: "header" }}
           className="hidden items-center gap-[11px] text-[15px] leading-6 tracking-[0.53px] uppercase text-white/85 transition-colors hover:text-white lg:inline-flex"
